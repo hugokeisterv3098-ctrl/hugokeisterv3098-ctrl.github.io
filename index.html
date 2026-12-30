@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DangGui · 石油工程数值计算与科学计算笔记</title>
+  <style>
+    :root {
+      --bg: #f4f7f8;
+      --card: #ffffff;
+      --ink: #122c40;
+      --muted: #526b7d;
+      --teal: #0b7a75;
+      --teal-soft: #e6f4f3;
+      --border: #dce6ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15.5px/1.75 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    }
+    header {
+      background: linear-gradient(135deg, #0d2b40 0%, #114358 100%);
+      color: #f4fbfb;
+      padding: 52px 24px 44px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header small {
+      display: inline-block;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #8be0d2;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    header h1 { margin: 10px 0 12px; font-size: clamp(26px, 4.2vw, 40px); line-height: 1.25; }
+    header p { max-width: 780px; margin: 0; color: #d4e8ec; }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      color: #eef9f8;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .pill:hover { background: rgba(255,255,255,.22); }
+    main { padding: 36px 24px 56px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(18, 44, 64, .08);
+    }
+    .tag {
+      display: inline-block;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.35; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .metrics {
+      font-size: 12.5px;
+      color: #2c4a5e;
+      background: #f7fafb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #e7eff3;
+    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: #09625e; }
+    .btn-ghost { background: #eef4f7; color: var(--ink); }
+    .btn-ghost:hover { background: #dde9ef; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 12px 24px 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <small>DangGui · Computational Petroleum Engineering</small>
+      <h1>石油工程数值计算与仿真笔记</h1>
+      <p>平时学习和做课题时用纯 Python 3.12 + NumPy + Matplotlib 编写的开源数值计算项目与在线图文报告，目前已整理发布地热神经算子、钻完井与漂移流井控、油藏数模与历史拟合 3 个核心方向，其他方向正在陆续整理中。</p>
+      <div class="bar">
+        <a class="pill" href="https://github.com/hugokeisterv3098-ctrl" target="_blank" rel="noopener">GitHub (@hugokeisterv3098-ctrl)</a>
+        <span class="pill">158 项单元测试 · Python 3.11 / 3.12 CI</span>
+        <span class="pill">18 张 300 dpi 计算结果图</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="tag">地热 EGS · SciML</span>
+          <h2>GeoTwin-FNO v2.0</h2>
+          <p>二维干热岩 THM 热流耦合求解器、纯 NumPy 从零手写物理约束傅里叶神经算子（PI-FNO）、闭环 MPC 调度与贝叶斯 D-最优布井。</p>
+          <div class="metrics">4,891 参数中心差分梯度 max 6.5×10⁻⁹ · 冻结 OOD 压力相对 L2 4.86% · PI-FNO-MPC 相对 FVM-MPC 在线选优 4.93× · 51 项单测</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="reports/geotwin.html">阅读完整报告</a>
+          <a class="btn btn-ghost" href="https://github.com/hugokeisterv3098-ctrl/geotwin-fno" target="_blank" rel="noopener">源码仓库</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">钻井工程 · 井控</span>
+          <h2>WellGuard-DrillSim v3.5</h2>
+          <p>三维最小曲率与 Pareto 轨道、软绳摩阻扭矩、赫巴流变、二阶 MUSCL-TVD 两相漂移流井控、LM 摩阻反演与因果气侵预警。</p>
+          <div class="metrics">MUSCL-TVD 光滑输运收敛阶 1.99 · 120→240 网格气顶到达差较迎风 −72.2% · 双相质量守恒 ≤ 1.1×10⁻¹⁴ · 54 项单测</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="reports/wellguard.html">阅读完整报告</a>
+          <a class="btn btn-ghost" href="https://github.com/hugokeisterv3098-ctrl/wellguard-drillsim" target="_blank" rel="noopener">源码仓库</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">油藏数模 · 历史拟合</span>
+          <h2>ResFlow-ESMDA v2.5</h2>
+          <p>2D/3D 两相 IMPES 有限体积模拟、9 井 BHP 局部化 ES-MDA 历史拟合、Mean–CVaR 鲁棒集合注采优化、聚合物驱与三维分层配注。</p>
+          <div class="metrics">油水质量守恒 &lt; 2×10⁻¹³ · 对数渗透率 RMSE −18.1% · 样本内 39/40 后验成员较均衡方案获正收益 · 53 项单测</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="reports/resflow.html">阅读完整报告</a>
+          <a class="btn btn-ghost" href="https://github.com/hugokeisterv3098-ctrl/resflow-esmda" target="_blank" rel="noopener">源码仓库</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    全部报告均由各开源仓库的合成算例自动生成，仅用于教学、数值方法验证与科研交流，不构成现场工程施工或投资决策依据。
+  </footer>
+</body>
+</html>
